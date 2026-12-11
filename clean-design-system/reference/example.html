@@ -553,9 +553,8 @@ a.ui-row:hover { background: var(--surface-special-l2-d3); }
 .lvl0 { border-radius: var(--lvl0-r); padding: var(--lvl0-p); }
 .lvl1 { border-radius: var(--lvl1-r); padding: var(--lvl1-p); }
 .lvl2 { border-radius: var(--lvl2-r); }
-@supports (corner-shape: squircle) {
-  .ui-card, .ui-list, .ui-modal, .ui-alert, .ui-input, .ui-side-item, .ui-table, .ui-radio-card, .ui-menu, .nest, .nest-child, .lvl0, .lvl1, .lvl2 { corner-shape: squircle; }
-}
+/* Niente corner-shape: squircle. In CSS dimezza la curva visibile (un raggio 16 sembra 8)
+   e non corrisponde al Corner smoothing di Figma: si usa il border-radius normale. */
 
 /* ---------- Toggle: taglie e stati ---------- */
 .ui-toggle--sm { width: 38px; height: 24px; }

@@ -156,10 +156,6 @@ module.exports = {
             backdropFilter: 'none',
           },
         },
-        // Corner smoothing come in Figma, solo dove supportato
-        '@supports (corner-shape: squircle)': {
-          '.squircle': { 'corner-shape': 'squircle' },
-        },
         // Raggi concentrici: R figlio = max(0, R genitore - padding - bordo)
         '.nest': {
           '--nest-r': v('radius-xl'),

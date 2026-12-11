@@ -122,7 +122,7 @@ Scale derivate: slide 1920x1080 con titolo 64/72 700, corpo 28/38, didascalie 20
 - Spazi (`--space-*`): 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80. Nient'altro.
 - Raggi: none 0, xs 4 (checkbox, tag, tooltip), sm 6 (badge, chip), md 8 (input, voci di menu, bottoni rettangolari), lg 12 (alert, card interne, menu, radio card), xl 16 (card, tabelle, modali, popover), 2xl 24 (hero, sezioni), full (pillole, avatar, switch). 20 e 32 esistono solo come risultato di un calcolo.
 - Concentricità: R esterno = R interno + padding + bordo, solo per i figli che toccano un angolo del genitore. Se il padding è maggiore o uguale al raggio, gli angoli sono indipendenti. Regole complete, tabella delle coppie esatte, arrotondamento, pillole, CSS e Figma in `reference/raggi.md`: leggilo prima di annidare contenitori.
-- Corner smoothing 60% in Figma su tutti i raggi tra 4 e 32; in CSS `corner-shape: squircle` dentro `@supports`.
+- Corner smoothing 60% in Figma su tutti i raggi tra 4 e 32. In CSS solo `border-radius` con i token: non usare `corner-shape: squircle`, perché dimezza la curva visibile (un 16 sembra un 8) e i contenitori sembrano squadrati accanto a bottoni e chip. In SwiftUI usa `style: .continuous`, che è l'equivalente esatto di Figma.
 - Controlli: 28 (compatto), 36 (standard desktop), 44 (touch e campi).
 - Layout: barra superiore 56, barra laterale 244, padding contenuto 32 su desktop e 16 su mobile, gap 16 tra card, 24 tra sezioni.
 
@@ -201,7 +201,7 @@ Per usarlo in altri file Figma, pubblica il file come libreria del team (Assets,
 ## Per tipo di output
 
 - HTML e artifact: un solo file, `tokens.css` e `components.css` in un `<style>`, parti da `reference/example.html`.
-- Tailwind: importa `tokens.css` senza layer, poi Tailwind, poi `platforms/tailwind/theme.css` (v4) oppure usa `platforms/tailwind/preset.js` (v3). Classi: `bg-page`, `bg-surface`, `bg-elevated`, `bg-fill`, `text-ink-high/med/low`, `bg-accent`, `text-accent-text`, `bg-accent-soft`, `border-line`, `border-line-strong`, stati `bg-success-soft text-success-text`, `rounded-xl` (16), `shadow-elevation-1..6`, `text-headline`, utility `glass`, `squircle`, `nest`. Mai la palette di default (slate, blue-500).
+- Tailwind: importa `tokens.css` senza layer, poi Tailwind, poi `platforms/tailwind/theme.css` (v4) oppure usa `platforms/tailwind/preset.js` (v3). Classi: `bg-page`, `bg-surface`, `bg-elevated`, `bg-fill`, `text-ink-high/med/low`, `bg-accent`, `text-accent-text`, `bg-accent-soft`, `border-line`, `border-line-strong`, stati `bg-success-soft text-success-text`, `rounded-xl` (16), `shadow-elevation-1..6`, `text-headline`, utility `glass` e `nest`. Mai la palette di default (slate, blue-500).
 - React e Next.js: usa i componenti di `platforms/react` (`Button`, `Table`, `DatePicker`, `KpiCard`, `ThemeProvider`...) e importa una volta `src/styles.css`. Non ricreare gli stili dei componenti. Serve un bundler; con TypeScript 7 aggiungi `declare module "*.css"`.
 - iOS e macOS (SwiftUI): Swift Package `platforms/swift`. Colori `CDSColor.textHighEm`, spazi `CDSSpacing.space16`, raggi `CDSRadius.xl`, font `CDSFont.headline`. Nei componenti leggi `@Environment(\.cdsPalette)` e applica il tema con `.cdsTheme(.midnight)`. Forme sempre `.continuous`.
 - Android (Jetpack Compose): modulo `platforms/kotlin/cds`. Avvolgi l'app in `CdsTheme(mode = CdsThemeMode.System)`, poi `CdsTheme.colors.textHighEm`, `CdsTheme.spacing.space16`, `CdsTheme.radius.xl`, `CdsTheme.typography.headline`. Usa i componenti `Cds*`.

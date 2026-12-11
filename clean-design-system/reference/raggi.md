@@ -122,7 +122,7 @@ Se un livello intermedio va a 0, fermati: i livelli più interni sono indipenden
 - Anello di focus: il raggio dell'outline è R + offset + spessore. I browser moderni lo calcolano da soli seguendo il border-radius; in Figma disegna l'anello come bordo esterno con raggio R + offset.
 - Ombre e bordi seguono il raggio dell'elemento: non servono raggi diversi per loro.
 - Bordo interno del contenitore (stroke inside in Figma): conta come B.
-- Angoli continui (squircle): in Figma usa Corner smoothing 60% su tutti i componenti con raggio tra 4 e 32, come in iOS. La formula resta valida se genitore e figlio hanno la stessa smoothing. In CSS usa `corner-shape: squircle` dentro `@supports`, con il border-radius normale come fallback.
+- Angoli continui (squircle): in Figma usa Corner smoothing 60% su tutti i componenti con raggio tra 4 e 32, come in iOS. La formula resta valida se genitore e figlio hanno la stessa smoothing. In SwiftUI usa `RoundedRectangle(cornerRadius:style: .continuous)`. In CSS non usare `corner-shape: squircle`: a parità di raggio la curva visibile è circa la metà (misurato in Chrome: un 16 squircle sembra un 8 tondo), quindi card e campi sembrano squadrati accanto a bottoni e chip che non ce l'hanno. Usa il `border-radius` normale, che è la resa più vicina a Figma.
 - Elementi piccoli: un elemento alto H non va oltre H / 4 di raggio, salvo le pillole. Un tag alto 20 sta tra 4 e 6.
 - Bottom sheet e drawer: raggio solo sugli angoli liberi (in alto per un sheet, a sinistra per un drawer a destra).
 
@@ -159,15 +159,7 @@ Più livelli: una scala di livelli con nomi distinti, calcolata una volta in `:r
 .lvl2 { border-radius: var(--lvl2-r); }
 ```
 
-Squircle progressivo:
-
-```css
-@supports (corner-shape: squircle) {
-  .card, .modal, .menu { corner-shape: squircle; }
-}
-```
-
-Tailwind: `rounded-[max(0px,calc(var(--nest-r)-var(--nest-p)))]`, oppure aggiungi `nest-child` al tema in `borderRadius`.
+Tailwind: usa le utility `nest`, `nest-r-*`, `nest-p-*`, `nest-b-*` e `nest-child` di `platforms/tailwind`. Esempio: `nest nest-r-2xl nest-p-3` sul genitore e `nest-child` sul figlio danno 24 e 12.
 
 ## 12. Figma
 

@@ -6,7 +6,7 @@ Questa cartella porta i token del design system dentro Tailwind. Le classi punta
 
 | File | A cosa serve |
 |---|---|
-| `theme.css` | Tailwind v4. Blocchi `@theme`, varianti di tema, utility `glass`, `squircle`, `nest`. |
+| `theme.css` | Tailwind v4. Blocchi `@theme`, varianti di tema, utility `glass`, `nest`. |
 | `preset.js` | Tailwind v3. Preset con gli stessi nomi e un plugin per utility e varianti. |
 | `example/input.css` | Test minimo per v4. |
 | `example/index.html` | Pagina di prova con le classi principali nei quattro temi. |
@@ -217,7 +217,6 @@ Esempio: `p-5` = 20 px, `gap-4` = 16 px. Valgono per `p-`, `m-`, `gap-`, `space-
 | Classe | Cosa fa |
 |---|---|
 | `glass` | Fondo `--surface-glass` e `backdrop-filter: var(--glass-blur)`. Con `prefers-reduced-transparency` diventa opaco. Solo barra superiore, tab bar, popover |
-| `squircle` | `corner-shape: squircle` dentro `@supports`, come il corner smoothing 60% di Figma |
 | `nest` | Genitore concentrico: raggio xl, padding 8, calcola `--nest-child-r` |
 | `nest-r-*` | Raggio del genitore: `nest-r-lg`, `nest-r-2xl`, `nest-r-32` |
 | `nest-p-*` | Padding del genitore: `nest-p-1` (4), `nest-p-3` (12) |
@@ -270,7 +269,7 @@ Plain: `bg-transparent hover:bg-fill`. Destructive: `bg-danger-soft text-danger-
 ### Card
 
 ```html
-<article class="grid content-start gap-2 rounded-xl border border-line bg-surface p-5 squircle">
+<article class="grid content-start gap-2 rounded-xl border border-line bg-surface p-5">
   <p class="text-footnote-e text-ink-med">Questa settimana</p>
   <h2 class="m-0 font-display text-title-3">Ricavi</h2>
   <p class="m-0 text-subhead text-ink-med">Più 12% rispetto a novembre.</p>
@@ -296,7 +295,7 @@ Neutro: `bg-fill text-ink-high`. Accento: `bg-info-soft text-info-text`. Altri t
 <label class="grid gap-1.5">
   <span class="text-footnote-e text-ink-med">Nome progetto</span>
   <input class="h-control-lg w-full rounded-md border-[1.5px] border-transparent bg-fill px-3
-                text-body text-ink-high placeholder:text-ink-med squircle
+                text-body text-ink-high placeholder:text-ink-med
                 focus:border-focus focus:bg-surface focus:outline-none
                 aria-[invalid=true]:border-danger-text"
          placeholder="Es. Sito vetrina">
@@ -329,8 +328,8 @@ Un `button` con `role="switch"` e `aria-checked`. Il pallino è uno pseudo-eleme
 ### Raggi concentrici
 
 ```html
-<section class="nest nest-r-2xl nest-p-3 bg-surface shadow-elevation-2 squircle">
-  <div class="nest-child bg-fill p-4 squircle">Media in alto, raggio 24 - 12 = 12</div>
+<section class="nest nest-r-2xl nest-p-3 bg-surface shadow-elevation-2">
+  <div class="nest-child bg-fill p-4">Media in alto, raggio 24 - 12 = 12</div>
 </section>
 ```
 
