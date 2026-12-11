@@ -1,0 +1,167 @@
+/* Clean Design System: token
+   Neutro, monocromatico, ispirato alle Human Interface Guidelines di Apple.
+   Valori presi dal Planner (planner.22hbg.com) e da dickwu/apple-design-skill (MIT).
+   Tema: segue il sistema. Forza con data-theme="light" o data-theme="dark" su <html>.
+   Nelle pagine a file unico incolla tutto il file dentro un solo <style>. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: light dark;
+
+  /* Superfici */
+  --page: #f5f5f7;              /* fondo pagina */
+  --surface: #ffffff;           /* card, pannelli, colonne */
+  --surface-sunken: #eeeef1;    /* aree incassate, track */
+  --surface-overlay: #ffffff;   /* menu, popover, modali */
+  --surface-hover: #eeeef1;
+  --surface-pressed: #e5e5ea;
+
+  /* Testo */
+  --ink: #242428;               /* testo principale */
+  --ink-subtle: #686872;        /* testo secondario, metadati */
+  --ink-disabled: #aeaeb2;
+  --ink-inverse: #ffffff;       /* testo sopra --ink */
+
+  /* Linee */
+  --border: #e5e5ea;            /* separatori e bordi card */
+  --border-input: #d1d1d6;      /* bordi campi */
+  --border-focus: #8e8e93;
+
+  /* Controlli */
+  --control: #eeeef1;           /* bottone secondario, campo, chip */
+  --control-hover: #e5e5ea;
+  --control-pressed: #d1d1d6;
+  --primary: #242428;           /* bottone primario: inchiostro pieno */
+  --primary-hover: #38383e;
+  --primary-pressed: #111113;
+  --on-primary: #ffffff;
+
+  /* Accento: di default coincide con l'inchiostro. Cambialo solo per un brand
+     e ricontrolla il contrasto (min 4.5:1 su --surface). */
+  --accent: var(--ink);
+  --link: var(--ink);
+
+  /* Stati: coppie fondo + testo, tutte sopra 4.5:1 */
+  --success-bg: #e2eee5;  --success: #3f6e53;  --success-icon: #34c759;
+  --warning-bg: #f6ebc8;  --warning: #78580f;  --warning-icon: #ffcc00;
+  --danger-bg: #f3e0e2;   --danger: #a8424c;   --danger-icon: #ff383c;
+  --info-bg: #e4eaf2;     --info: #475f7d;     --info-icon: #4688ec;
+  --discovery-bg: #e9e8f3; --discovery: #4f4d86; --discovery-icon: #bf63f3;
+
+  /* Grafici: serie categoriali in ordine d'uso */
+  --chart-1: #242428;
+  --chart-2: #475f7d;
+  --chart-3: #3f6e53;
+  --chart-4: #4f4d86;
+  --chart-5: #78580f;
+  --chart-6: #a8424c;
+  --chart-grid: #e5e5ea;
+
+  /* Ombre: le superfici a riposo sono piatte. Ombra solo per cio che galleggia. */
+  --shadow-raised: none;
+  --shadow-float: 0 8px 24px -6px rgba(17, 17, 19, 0.16), 0 1px 3px rgba(17, 17, 19, 0.10);
+  --scrim: rgba(16, 18, 20, 0.6);
+
+  /* Materiale vetro: solo per il livello che galleggia (toolbar, tab bar, popover) */
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-blur: blur(24px) saturate(180%);
+
+  /* Font */
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Scala UI densa (app web, dashboard, tool interni) */
+  --text-xs: 0.75rem;     /* 12 / 16  etichette, badge */
+  --text-sm: 0.875rem;    /* 14 / 20  corpo UI */
+  --text-md: 1rem;        /* 16 / 24  corpo lungo, titolo piccolo */
+  --text-lg: 1.25rem;     /* 20 / 24  titolo sezione */
+  --text-xl: 1.5rem;      /* 24 / 28  titolo pannello */
+  --text-2xl: 2.125rem;   /* 34 / 40  titolo pagina (Large Title) */
+
+  /* Spazi: griglia da 4 */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+
+  /* Raggi: concentrici. Raggio interno = raggio esterno meno padding. */
+  --radius-xs: 6px;       /* tag, badge */
+  --radius-sm: 11px;      /* bottoni 36, campi, chip */
+  --radius-md: 15px;      /* bottoni 44, pannelli piccoli */
+  --radius-lg: 23px;      /* card */
+  --radius-xl: 35px;      /* modali, sheet */
+  --radius-full: 999px;   /* pill, avatar, segmented */
+
+  /* Altezze controlli */
+  --control-sm: 28px;
+  --control-md: 36px;
+  --control-lg: 44px;     /* minimo touch */
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 350ms;
+}
+
+/* Tema scuro: segue il sistema */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #111113; --surface: #1c1c1f; --surface-sunken: #111113; --surface-overlay: #2c2c31;
+    --surface-hover: #2c2c31; --surface-pressed: #38383e;
+    --ink: #f2f2f7; --ink-subtle: #9a9aa3; --ink-disabled: #4a4a52; --ink-inverse: #111113;
+    --border: #38383e; --border-input: #38383e; --border-focus: #9a9aa3;
+    --control: #2c2c31; --control-hover: #38383e; --control-pressed: #38383e;
+    --primary: #f2f2f7; --primary-hover: #d1d1d6; --primary-pressed: #aeaeb2; --on-primary: #111113;
+    --success-bg: #223329; --success: #8cc9a3; --success-icon: #30d158;
+    --warning-bg: #3a3118; --warning: #e8c45a; --warning-icon: #ffd60a;
+    --danger-bg: #3a2326;  --danger: #ff8a8d;  --danger-icon: #ff453a;
+    --info-bg: #222b36;    --info: #9db6d3;    --info-icon: #4688ec;
+    --discovery-bg: #2a2a3d; --discovery: #b4b2e8; --discovery-icon: #bf63f3;
+    --chart-1: #f2f2f7; --chart-2: #9db6d3; --chart-3: #8cc9a3; --chart-4: #b4b2e8; --chart-5: #e8c45a; --chart-6: #ff8a8d;
+    --chart-grid: #38383e;
+    --shadow-float: 0 8px 24px -6px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.5);
+    --glass: rgba(28, 28, 31, 0.72); --glass-border: rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* Tema scuro forzato (anteprime, presentazioni, export) */
+:root[data-theme="dark"] {
+  --page: #111113; --surface: #1c1c1f; --surface-sunken: #111113; --surface-overlay: #2c2c31;
+  --surface-hover: #2c2c31; --surface-pressed: #38383e;
+  --ink: #f2f2f7; --ink-subtle: #9a9aa3; --ink-disabled: #4a4a52; --ink-inverse: #111113;
+  --border: #38383e; --border-input: #38383e; --border-focus: #9a9aa3;
+  --control: #2c2c31; --control-hover: #38383e; --control-pressed: #38383e;
+  --primary: #f2f2f7; --primary-hover: #d1d1d6; --primary-pressed: #aeaeb2; --on-primary: #111113;
+  --success-bg: #223329; --success: #8cc9a3; --success-icon: #30d158;
+  --warning-bg: #3a3118; --warning: #e8c45a; --warning-icon: #ffd60a;
+  --danger-bg: #3a2326;  --danger: #ff8a8d;  --danger-icon: #ff453a;
+  --info-bg: #222b36;    --info: #9db6d3;    --info-icon: #4688ec;
+  --discovery-bg: #2a2a3d; --discovery: #b4b2e8; --discovery-icon: #bf63f3;
+  --chart-1: #f2f2f7; --chart-2: #9db6d3; --chart-3: #8cc9a3; --chart-4: #b4b2e8; --chart-5: #e8c45a; --chart-6: #ff8a8d;
+  --chart-grid: #38383e;
+  --shadow-float: 0 8px 24px -6px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.5);
+  --glass: rgba(28, 28, 31, 0.72); --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+/* Contrasto aumentato */
+@media (prefers-contrast: more) {
+  :root { --ink-subtle: var(--ink); --border: var(--border-focus); }
+}

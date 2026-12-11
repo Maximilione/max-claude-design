@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Design System: esempio</title>
+<style>
+/* Clean Design System: token
+   Neutro, monocromatico, ispirato alle Human Interface Guidelines di Apple.
+   Valori presi dal Planner (planner.22hbg.com) e da dickwu/apple-design-skill (MIT).
+   Tema: segue il sistema. Forza con data-theme="light" o data-theme="dark" su <html>.
+   Nelle pagine a file unico incolla tutto il file dentro un solo <style>. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: light dark;
+
+  /* Superfici */
+  --page: #f5f5f7;              /* fondo pagina */
+  --surface: #ffffff;           /* card, pannelli, colonne */
+  --surface-sunken: #eeeef1;    /* aree incassate, track */
+  --surface-overlay: #ffffff;   /* menu, popover, modali */
+  --surface-hover: #eeeef1;
+  --surface-pressed: #e5e5ea;
+
+  /* Testo */
+  --ink: #242428;               /* testo principale */
+  --ink-subtle: #686872;        /* testo secondario, metadati */
+  --ink-disabled: #aeaeb2;
+  --ink-inverse: #ffffff;       /* testo sopra --ink */
+
+  /* Linee */
+  --border: #e5e5ea;            /* separatori e bordi card */
+  --border-input: #d1d1d6;      /* bordi campi */
+  --border-focus: #8e8e93;
+
+  /* Controlli */
+  --control: #eeeef1;           /* bottone secondario, campo, chip */
+  --control-hover: #e5e5ea;
+  --control-pressed: #d1d1d6;
+  --primary: #242428;           /* bottone primario: inchiostro pieno */
+  --primary-hover: #38383e;
+  --primary-pressed: #111113;
+  --on-primary: #ffffff;
+
+  /* Accento: di default coincide con l'inchiostro. Cambialo solo per un brand
+     e ricontrolla il contrasto (min 4.5:1 su --surface). */
+  --accent: var(--ink);
+  --link: var(--ink);
+
+  /* Stati: coppie fondo + testo, tutte sopra 4.5:1 */
+  --success-bg: #e2eee5;  --success: #3f6e53;  --success-icon: #34c759;
+  --warning-bg: #f6ebc8;  --warning: #78580f;  --warning-icon: #ffcc00;
+  --danger-bg: #f3e0e2;   --danger: #a8424c;   --danger-icon: #ff383c;
+  --info-bg: #e4eaf2;     --info: #475f7d;     --info-icon: #4688ec;
+  --discovery-bg: #e9e8f3; --discovery: #4f4d86; --discovery-icon: #bf63f3;
+
+  /* Grafici: serie categoriali in ordine d'uso */
+  --chart-1: #242428;
+  --chart-2: #475f7d;
+  --chart-3: #3f6e53;
+  --chart-4: #4f4d86;
+  --chart-5: #78580f;
+  --chart-6: #a8424c;
+  --chart-grid: #e5e5ea;
+
+  /* Ombre: le superfici a riposo sono piatte. Ombra solo per cio che galleggia. */
+  --shadow-raised: none;
+  --shadow-float: 0 8px 24px -6px rgba(17, 17, 19, 0.16), 0 1px 3px rgba(17, 17, 19, 0.10);
+  --scrim: rgba(16, 18, 20, 0.6);
+
+  /* Materiale vetro: solo per il livello che galleggia (toolbar, tab bar, popover) */
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-blur: blur(24px) saturate(180%);
+
+  /* Font */
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Scala UI densa (app web, dashboard, tool interni) */
+  --text-xs: 0.75rem;     /* 12 / 16  etichette, badge */
+  --text-sm: 0.875rem;    /* 14 / 20  corpo UI */
+  --text-md: 1rem;        /* 16 / 24  corpo lungo, titolo piccolo */
+  --text-lg: 1.25rem;     /* 20 / 24  titolo sezione */
+  --text-xl: 1.5rem;      /* 24 / 28  titolo pannello */
+  --text-2xl: 2.125rem;   /* 34 / 40  titolo pagina (Large Title) */
+
+  /* Spazi: griglia da 4 */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+
+  /* Raggi: concentrici. Raggio interno = raggio esterno meno padding. */
+  --radius-xs: 6px;       /* tag, badge */
+  --radius-sm: 11px;      /* bottoni 36, campi, chip */
+  --radius-md: 15px;      /* bottoni 44, pannelli piccoli */
+  --radius-lg: 23px;      /* card */
+  --radius-xl: 35px;      /* modali, sheet */
+  --radius-full: 999px;   /* pill, avatar, segmented */
+
+  /* Altezze controlli */
+  --control-sm: 28px;
+  --control-md: 36px;
+  --control-lg: 44px;     /* minimo touch */
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 350ms;
+}
+
+/* Tema scuro: segue il sistema */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #111113; --surface: #1c1c1f; --surface-sunken: #111113; --surface-overlay: #2c2c31;
+    --surface-hover: #2c2c31; --surface-pressed: #38383e;
+    --ink: #f2f2f7; --ink-subtle: #9a9aa3; --ink-disabled: #4a4a52; --ink-inverse: #111113;
+    --border: #38383e; --border-input: #38383e; --border-focus: #9a9aa3;
+    --control: #2c2c31; --control-hover: #38383e; --control-pressed: #38383e;
+    --primary: #f2f2f7; --primary-hover: #d1d1d6; --primary-pressed: #aeaeb2; --on-primary: #111113;
+    --success-bg: #223329; --success: #8cc9a3; --success-icon: #30d158;
+    --warning-bg: #3a3118; --warning: #e8c45a; --warning-icon: #ffd60a;
+    --danger-bg: #3a2326;  --danger: #ff8a8d;  --danger-icon: #ff453a;
+    --info-bg: #222b36;    --info: #9db6d3;    --info-icon: #4688ec;
+    --discovery-bg: #2a2a3d; --discovery: #b4b2e8; --discovery-icon: #bf63f3;
+    --chart-1: #f2f2f7; --chart-2: #9db6d3; --chart-3: #8cc9a3; --chart-4: #b4b2e8; --chart-5: #e8c45a; --chart-6: #ff8a8d;
+    --chart-grid: #38383e;
+    --shadow-float: 0 8px 24px -6px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.5);
+    --glass: rgba(28, 28, 31, 0.72); --glass-border: rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* Tema scuro forzato (anteprime, presentazioni, export) */
+:root[data-theme="dark"] {
+  --page: #111113; --surface: #1c1c1f; --surface-sunken: #111113; --surface-overlay: #2c2c31;
+  --surface-hover: #2c2c31; --surface-pressed: #38383e;
+  --ink: #f2f2f7; --ink-subtle: #9a9aa3; --ink-disabled: #4a4a52; --ink-inverse: #111113;
+  --border: #38383e; --border-input: #38383e; --border-focus: #9a9aa3;
+  --control: #2c2c31; --control-hover: #38383e; --control-pressed: #38383e;
+  --primary: #f2f2f7; --primary-hover: #d1d1d6; --primary-pressed: #aeaeb2; --on-primary: #111113;
+  --success-bg: #223329; --success: #8cc9a3; --success-icon: #30d158;
+  --warning-bg: #3a3118; --warning: #e8c45a; --warning-icon: #ffd60a;
+  --danger-bg: #3a2326;  --danger: #ff8a8d;  --danger-icon: #ff453a;
+  --info-bg: #222b36;    --info: #9db6d3;    --info-icon: #4688ec;
+  --discovery-bg: #2a2a3d; --discovery: #b4b2e8; --discovery-icon: #bf63f3;
+  --chart-1: #f2f2f7; --chart-2: #9db6d3; --chart-3: #8cc9a3; --chart-4: #b4b2e8; --chart-5: #e8c45a; --chart-6: #ff8a8d;
+  --chart-grid: #38383e;
+  --shadow-float: 0 8px 24px -6px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.5);
+  --glass: rgba(28, 28, 31, 0.72); --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+/* Contrasto aumentato */
+@media (prefers-contrast: more) {
+  :root { --ink-subtle: var(--ink); --border: var(--border-focus); }
+}
+
+/* Clean Design System: base e componenti. Richiede tokens.css prima.
+   Prefisso classi: ui-. Ogni valore arriva dai token. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  line-height: 1.43;
+  color: var(--ink);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";   /* Inter: a e 1 piu pulite */
+}
+
+/* ---------- Testo ---------- */
+.ui-title-page { font-size: var(--text-2xl); line-height: 40px; font-weight: var(--weight-bold); letter-spacing: -0.02em; margin: 0; }
+.ui-title-xl   { font-size: var(--text-xl);  line-height: 28px; font-weight: var(--weight-semibold); letter-spacing: -0.01em; margin: 0; }
+.ui-title-lg   { font-size: var(--text-lg);  line-height: 24px; font-weight: var(--weight-semibold); letter-spacing: -0.01em; margin: 0; }
+.ui-title-md   { font-size: var(--text-md);  line-height: 20px; font-weight: var(--weight-semibold); margin: 0; }
+.ui-body-lg    { font-size: var(--text-md);  line-height: 24px; }
+.ui-body       { font-size: var(--text-sm);  line-height: 20px; }
+.ui-caption    { font-size: var(--text-xs);  line-height: 16px; color: var(--ink-subtle); }
+.ui-section-label { font-size: var(--text-xs); line-height: 16px; font-weight: var(--weight-semibold); color: var(--ink-subtle); }
+.ui-meta       { font-size: var(--text-xs); line-height: 16px; color: var(--ink-subtle); text-transform: uppercase; letter-spacing: 0.02em; }
+.ui-subtle     { color: var(--ink-subtle); }
+.ui-num        { font-variant-numeric: tabular-nums; }
+.ui-mono       { font-family: var(--font-mono); font-size: 0.92em; }
+
+/* ---------- Bottoni ---------- */
+.ui-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
+  height: var(--control-md); padding: 0 var(--space-16);
+  border: 0; border-radius: var(--radius-sm);
+  font: var(--weight-semibold) var(--text-sm)/20px var(--font);
+  background: var(--control); color: var(--ink);
+  cursor: pointer; white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.ui-btn:hover { background: var(--control-hover); }
+.ui-btn:active { background: var(--control-pressed); transform: scale(0.98); }
+.ui-btn--primary { background: var(--primary); color: var(--on-primary); }
+.ui-btn--primary:hover { background: var(--primary-hover); }
+.ui-btn--primary:active { background: var(--primary-pressed); }
+.ui-btn--plain { background: transparent; color: var(--ink-subtle); font-weight: var(--weight-regular); }
+.ui-btn--plain:hover { background: var(--surface-hover); color: var(--ink); }
+.ui-btn--danger { background: var(--danger-bg); color: var(--danger); }
+.ui-btn--lg { height: var(--control-lg); border-radius: var(--radius-md); }
+.ui-btn--pill { border-radius: var(--radius-full); }
+.ui-btn--icon { width: var(--control-md); padding: 0; }
+.ui-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+/* ---------- Campi ---------- */
+.ui-field {
+  height: var(--control-md); width: 100%; padding: 0 var(--space-12);
+  border: 1px solid transparent; border-radius: var(--radius-sm);
+  background: var(--control); color: var(--ink);
+  font: var(--weight-regular) var(--text-sm)/20px var(--font);
+}
+.ui-field::placeholder { color: var(--ink-subtle); }
+.ui-field:hover { background: var(--control-hover); }
+.ui-field:focus { outline: none; border-color: var(--border-focus); background: var(--surface); }
+.ui-search { position: relative; }
+.ui-search .ui-field { padding-left: 34px; }
+.ui-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-subtle); }
+
+/* ---------- Segmented e tab ---------- */
+.ui-segmented { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius-full); background: var(--surface-sunken); }
+.ui-segmented button {
+  height: 28px; padding: 0 var(--space-12); border: 0; border-radius: var(--radius-full);
+  background: transparent; color: var(--ink-subtle); font: var(--weight-medium) var(--text-sm)/1 var(--font); cursor: pointer;
+}
+.ui-segmented button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+:root[data-theme="dark"] .ui-segmented button[aria-pressed="true"] { background: var(--control-hover); }
+
+.ui-tabs { display: flex; gap: var(--space-24); border-bottom: 1px solid var(--border); }
+.ui-tabs a, .ui-tabs button {
+  padding: var(--space-8) var(--space-2); border: 0; background: none; cursor: pointer;
+  font: var(--weight-medium) var(--text-sm)/20px var(--font); color: var(--ink-subtle); text-decoration: none;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.ui-tabs [aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* ---------- Tag e badge ---------- */
+.ui-tag {
+  display: inline-flex; align-items: center; gap: var(--space-6);
+  height: 20px; padding: 0 var(--space-6); border-radius: var(--radius-xs);
+  font: var(--weight-regular) var(--text-xs)/16px var(--font);
+  background: var(--control); color: var(--ink);
+}
+.ui-tag--success   { background: var(--success-bg);   color: var(--success); }
+.ui-tag--warning   { background: var(--warning-bg);   color: var(--warning); }
+.ui-tag--danger    { background: var(--danger-bg);    color: var(--danger); }
+.ui-tag--info      { background: var(--info-bg);      color: var(--info); }
+.ui-tag--discovery { background: var(--discovery-bg); color: var(--discovery); }
+.ui-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.ui-count { font: var(--weight-medium) var(--text-xs)/16px var(--font); color: var(--ink-subtle); font-variant-numeric: tabular-nums; }
+
+/* ---------- Card ---------- */
+.ui-card {
+  background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-16);
+  border: 1px solid var(--border);
+}
+:root[data-theme="dark"] .ui-card { border-color: transparent; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ui-card { border-color: transparent; } }
+.ui-card--interactive { cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out); }
+.ui-card--interactive:hover { background: var(--surface-hover); }
+.ui-card-head { display: flex; justify-content: space-between; gap: var(--space-8); margin-bottom: var(--space-8); }
+.ui-card-title { font: var(--weight-medium) var(--text-sm)/20px var(--font); margin: 0 0 var(--space-12); }
+.ui-card-foot { display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-12); }
+.ui-empty {
+  border: 1px dashed var(--border-input); border-radius: var(--radius-md);
+  padding: var(--space-16); text-align: center; color: var(--ink-subtle); font-size: var(--text-xs);
+}
+
+/* ---------- Stat ---------- */
+.ui-stat-value { font: var(--weight-bold) var(--text-xl)/28px var(--font); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.ui-stat-label { font-size: var(--text-xs); line-height: 16px; color: var(--ink-subtle); margin-top: var(--space-4); }
+
+/* ---------- Liste ---------- */
+.ui-list { background: var(--surface); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); }
+.ui-list-row { display: flex; align-items: center; gap: var(--space-12); min-height: var(--control-lg); padding: var(--space-8) var(--space-16); position: relative; }
+.ui-list-row + .ui-list-row::before { content: ""; position: absolute; top: 0; left: var(--space-16); right: 0; height: 1px; background: var(--border); }
+
+/* ---------- Sidebar ---------- */
+.ui-sidebar { display: flex; flex-direction: column; gap: 2px; padding: var(--space-12); width: 220px; }
+.ui-sidebar-label { padding: var(--space-16) var(--space-8) var(--space-6); font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--ink-subtle); }
+.ui-sidebar-item {
+  display: flex; align-items: center; gap: var(--space-12); height: 34px; padding: 0 var(--space-8);
+  border-radius: var(--radius-sm); color: var(--ink-subtle); text-decoration: none; font-size: 15px;
+}
+.ui-sidebar-item:hover { background: var(--surface-hover); color: var(--ink); }
+.ui-sidebar-item[aria-current="page"] { background: var(--control); color: var(--ink); font-weight: var(--weight-medium); }
+
+/* ---------- Avatar ---------- */
+.ui-avatar {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  font: var(--weight-medium) 10px/1 var(--font); background: var(--control-hover); color: var(--ink);
+}
+
+/* ---------- Toggle ---------- */
+.ui-switch { position: relative; width: 42px; height: 26px; border: 0; border-radius: var(--radius-full); background: var(--control-pressed); cursor: pointer; transition: background var(--dur-base) var(--ease-out); }
+.ui-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.18); transition: transform var(--dur-base) var(--ease-sheet); }
+.ui-switch[aria-checked="true"] { background: var(--success-icon); }
+.ui-switch[aria-checked="true"]::after { transform: translateX(16px); }
+
+/* ---------- Livello che galleggia ---------- */
+.ui-glass { background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); }
+.ui-toolbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--space-16); height: 56px; padding: 0 var(--space-24); }
+.ui-popover { background: var(--surface-overlay); border-radius: var(--radius-md); box-shadow: var(--shadow-float); padding: var(--space-6); }
+.ui-modal { background: var(--surface-overlay); border-radius: var(--radius-xl); box-shadow: var(--shadow-float); padding: var(--space-24); }
+.ui-fab { position: fixed; right: var(--space-16); bottom: var(--space-16); box-shadow: var(--shadow-float); }
+
+/* ---------- Accessibilita ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ui-glass { background: var(--surface-overlay); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.ui-sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Layout dell'esempio */
+.app { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+.main { min-width: 0; }
+.content { padding: var(--space-24) var(--space-32) var(--space-80); display: grid; gap: var(--space-24); }
+.row { display: flex; align-items: center; gap: var(--space-12); flex-wrap: wrap; }
+.spacer { flex: 1; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-12); }
+.board { display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: var(--space-16); }
+.col { display: grid; gap: var(--space-12); align-content: start; }
+.col-head { display: flex; justify-content: space-between; align-items: center; height: 24px; }
+.brand { display: flex; align-items: center; gap: var(--space-8); font-weight: 600; font-size: 15px; padding: var(--space-8); }
+.icon { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.chart { display: flex; align-items: flex-end; gap: var(--space-8); height: 120px; padding-top: var(--space-12); border-bottom: 1px solid var(--chart-grid); }
+.bar { flex: 1; border-radius: 6px 6px 0 0; background: var(--chart-2); }
+.bar.key { background: var(--chart-1); }
+.two { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-16); }
+@media (max-width: 900px) { .app { grid-template-columns: 1fr; } .ui-sidebar { display: none; } .board, .stats, .two { grid-template-columns: 1fr; } .content { padding: var(--space-16); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-hex" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7Z"/></symbol>
+</svg>
+
+<div class="app">
+  <nav class="ui-sidebar" aria-label="Navigazione">
+    <div class="brand"><svg class="icon" style="width:20px;height:20px"><use href="#i-hex"/></svg>Workspace</div>
+    <div class="ui-sidebar-label">Lavoro</div>
+    <a class="ui-sidebar-item" href="#"><svg class="icon"><use href="#i-check"/></svg>Log</a>
+    <a class="ui-sidebar-item" href="#" aria-current="page"><svg class="icon"><use href="#i-user"/></svg>I miei task</a>
+    <a class="ui-sidebar-item" href="#"><svg class="icon"><use href="#i-grid"/></svg>Sprint</a>
+    <a class="ui-sidebar-item" href="#"><svg class="icon"><use href="#i-folder"/></svg>Progetti</a>
+    <div class="ui-sidebar-label">Analisi</div>
+    <a class="ui-sidebar-item" href="#"><svg class="icon"><use href="#i-chart"/></svg>Dashboard</a>
+  </nav>
+
+  <div class="main">
+    <header class="ui-toolbar ui-glass" style="border-width:0 0 1px 0">
+      <div class="ui-search" style="flex:1;max-width:560px;margin:0 auto">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input class="ui-field" placeholder="Cerca task, progetti, clienti" aria-label="Cerca">
+      </div>
+      <button class="ui-btn ui-btn--primary">Cerca</button>
+      <span class="ui-avatar">MF</span>
+    </header>
+
+    <main class="content">
+      <div class="row">
+        <h1 class="ui-title-page">I miei task</h1>
+        <span class="spacer"></span>
+        <div class="ui-segmented" role="group" aria-label="Tema">
+          <button aria-pressed="true" onclick="setTheme('light',this)">Chiaro</button>
+          <button aria-pressed="false" onclick="setTheme('dark',this)">Scuro</button>
+        </div>
+      </div>
+
+      <nav class="ui-tabs"><a href="#" aria-current="page">Board</a><a href="#">Lista</a><a href="#">Agenda</a><a href="#">Ricorrenti</a></nav>
+
+      <div class="row">
+        <div class="ui-search" style="width:220px"><svg class="icon"><use href="#i-search"/></svg><input class="ui-field" placeholder="Cerca task" aria-label="Cerca task"></div>
+        <button class="ui-btn ui-btn--pill"><svg class="icon"><use href="#i-filter"/></svg>Filtri</button>
+        <span class="spacer"></span>
+        <span class="ui-caption">Ordina</span>
+        <button class="ui-btn">Scadenza</button>
+      </div>
+
+      <section class="stats" aria-label="Riepilogo">
+        <div class="ui-card"><div class="ui-stat-value">12</div><div class="ui-stat-label">Task aperti</div></div>
+        <div class="ui-card"><div class="ui-stat-value">32 h</div><div class="ui-stat-label">Pianificate questa settimana</div></div>
+        <div class="ui-card"><div class="ui-stat-value">87%</div><div class="ui-stat-label">Ore loggate</div></div>
+        <div class="ui-card"><div class="ui-stat-value" style="color:var(--danger)">3</div><div class="ui-stat-label">In ritardo</div></div>
+      </section>
+
+      <section class="board" aria-label="Board">
+        <div class="col">
+          <div class="col-head"><span class="ui-tag">Da pianificare</span><span class="ui-count">1</span></div>
+          <article class="ui-card ui-card--interactive">
+            <div class="ui-card-head"><span class="ui-meta">Progetto A</span><span class="ui-caption ui-num">pra-9804</span></div>
+            <h3 class="ui-card-title">Preparazione materiali per la campagna di gennaio</h3>
+            <span class="ui-tag ui-tag--info">Marketing</span>
+            <div class="ui-card-foot"><span class="ui-tag ui-tag--danger"><svg class="icon" style="width:12px;height:12px"><use href="#i-alert"/></svg>11 nov</span><span class="spacer"></span><span class="ui-avatar">MF</span></div>
+          </article>
+        </div>
+        <div class="col">
+          <div class="col-head"><span class="ui-tag ui-tag--info"><span class="dot"></span>In corso</span><span class="ui-count">1</span></div>
+          <article class="ui-card ui-card--interactive">
+            <div class="ui-card-head"><span class="ui-meta">Progetto B</span><span class="ui-caption ui-num">prb-9815</span></div>
+            <h3 class="ui-card-title">Programmazione social di dicembre</h3>
+            <span class="ui-tag">Social</span>
+            <div class="ui-card-foot"><span class="ui-caption">16 dic</span><span class="spacer"></span><span class="ui-avatar">MF</span></div>
+          </article>
+        </div>
+        <div class="col">
+          <div class="col-head"><span class="ui-tag ui-tag--discovery"><span class="dot"></span>In revisione</span><span class="ui-count">1</span></div>
+          <article class="ui-card ui-card--interactive">
+            <div class="ui-card-head"><span class="ui-meta">Progetto C</span><span class="ui-caption ui-num">prc-9882</span></div>
+            <h3 class="ui-card-title">Kit grafico per sito, locandina e social</h3>
+            <div class="ui-card-foot"><span class="ui-tag ui-tag--warning">Sospeso</span><span class="spacer"></span><span class="ui-avatar">MF</span></div>
+          </article>
+        </div>
+        <div class="col">
+          <div class="col-head"><span class="ui-tag ui-tag--success"><span class="dot"></span>Fatto</span><span class="ui-count">0</span></div>
+          <div class="ui-empty">Nessun task</div>
+        </div>
+      </section>
+
+      <section class="two">
+        <div class="ui-card">
+          <div class="row"><h2 class="ui-title-md">Ore per giorno</h2><span class="spacer"></span><span class="ui-caption">Settimana 50</span></div>
+          <div class="chart" role="img" aria-label="Ore per giorno, giovedi il valore piu alto">
+            <div class="bar" style="height:55%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:62%"></div><div class="bar key" style="height:92%"></div><div class="bar" style="height:40%"></div>
+          </div>
+          <div class="row ui-caption" style="justify-content:space-around;margin-top:var(--space-8)"><span>LUN</span><span>MAR</span><span>MER</span><span>GIO</span><span>VEN</span></div>
+        </div>
+        <div class="ui-list">
+          <div class="ui-list-row"><span>Notifiche email</span><span class="spacer"></span><button class="ui-switch" role="switch" aria-checked="true" aria-label="Notifiche email" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked')!=='true')"></button></div>
+          <div class="ui-list-row"><span>Riepilogo settimanale</span><span class="spacer"></span><button class="ui-switch" role="switch" aria-checked="false" aria-label="Riepilogo settimanale" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked')!=='true')"></button></div>
+          <div class="ui-list-row"><span class="ui-subtle">Esporta dati</span><span class="spacer"></span><button class="ui-btn">Esporta</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<button class="ui-btn ui-btn--primary ui-btn--lg ui-fab"><svg class="icon"><use href="#i-plus"/></svg>Crea task</button>
+<script>
+function setTheme(t, el) {
+  document.documentElement.setAttribute('data-theme', t);
+  el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el));
+}
+</script>
+</body>
+</html>
