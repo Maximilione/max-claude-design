@@ -125,6 +125,8 @@ Scale derivate: slide 1920x1080 con titolo 64/72 700, corpo 28/38, didascalie 20
 - Corner smoothing 60% in Figma su tutti i raggi tra 4 e 32. In CSS solo `border-radius` con i token: non usare `corner-shape: squircle`, perché dimezza la curva visibile (un 16 sembra un 8) e i contenitori sembrano squadrati accanto a bottoni e chip. In SwiftUI usa `style: .continuous`, che è l'equivalente esatto di Figma.
 - Controlli: 28 (compatto), 36 (standard desktop), 44 (touch e campi).
 - Layout: barra superiore 56, barra laterale 244, padding contenuto 32 su desktop e 16 su mobile, gap 16 tra card, 24 tra sezioni.
+- Larghezza: app, dashboard, strumenti e pannelli occupano tutta la larghezza disponibile. Il contenitore principale (`main`) non ha `max-width`: solo padding. Le colonne si dividono lo spazio con `minmax(0, 1fr)` o rapporti in `fr` (per esempio `2fr 1fr`), mai con larghezze fisse in px tranne la barra laterale. Card, campi, textarea e tabelle dentro una colonna hanno `width: 100%`.
+- Eccezioni alla larghezza piena: testo lungo da leggere (articoli, documenti, email) con `max-width: 72ch`; landing page e siti con un contenitore da 1200 centrato. Un `max-width` va sempre con `margin-inline: auto`: senza, a destra resta una fascia vuota.
 
 ## Profondità
 
@@ -225,4 +227,4 @@ Gradienti decorativi, glassmorphism sul contenuto, ombre pesanti, bordi colorati
 4. Spazi sulla serie. Raggi: per ogni figlio che tocca un angolo, R esterno - padding - bordo = R interno (tolleranza 1 px); nessun raggio fuori scala.
 5. Ombre e vetro solo sul livello che galleggia.
 6. In Figma: nessuna istanza staccata, nessun valore non legato a variabili o stili.
-7. Se puoi aprire la pagina, guardala in chiaro, in scuro e a 390 px.
+7. Se puoi aprire la pagina, guardala in chiaro, in scuro, a 390 px e a 1920 px. A 1920 non deve restare una fascia vuota a destra.
