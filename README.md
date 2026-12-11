@@ -5,13 +5,24 @@ Design system personale in stile Apple, con quattro temi (Light, Dark, Graphite,
 ## Contenuto
 
 - `clean-design-system/SKILL.md`: le regole (colore, tipografia, spazi, componenti, icone, grafici, movimento, testi, regole per tipo di output, controllo finale).
-- `clean-design-system/tokens.css`: variabili CSS, tema chiaro e scuro.
+- `clean-design-system/tokens.css`: variabili CSS, quattro temi.
 - `clean-design-system/components.css`: componenti con prefisso `ui-`.
-- `clean-design-system/reference/tokens.json`: gli stessi valori per Python, Office, React Native.
+- `clean-design-system/reference/tokens.json`: gli stessi valori per Python, Office e altri linguaggi.
 - `clean-design-system/reference/raggi.md`: regole dei raggi concentrici.
 - `clean-design-system/reference/example.html`: la schermata Panoramica del file Figma, in HTML.
+- `clean-design-system/platforms/tailwind`: tema per Tailwind v4 e preset per v3.
+- `clean-design-system/platforms/react`: 48 componenti React in TypeScript, con ThemeProvider e demo.
+- `clean-design-system/platforms/swift`: Swift Package SwiftUI per iOS 16 e macOS 13.
+- `clean-design-system/platforms/kotlin`: modulo Jetpack Compose per Android.
 
-I nomi delle variabili CSS sono gli stessi della code syntax delle variabili Figma: se cambi un valore da una parte, aggiornalo anche dall'altra.
+Ogni variabile Figma ha la code syntax Web, iOS e Android. `text/high_em` diventa `--text-high-em` in CSS, `CDSColor.textHighEm` in Swift e `CdsTheme.colors.textHighEm` in Kotlin. Se cambi un valore in Figma, aggiorna `tokens.css` e `reference/tokens.json`, poi rigenera i token nativi:
+
+```bash
+python3 clean-design-system/platforms/swift/scripts/generate.py
+python3 clean-design-system/platforms/kotlin/scripts/generate.py
+```
+
+Swift e Kotlin non sono ancora stati compilati: alla prima build in Xcode e Android Studio correggi gli eventuali errori.
 
 ## Installazione in Claude Code
 

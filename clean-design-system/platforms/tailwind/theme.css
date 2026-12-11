@@ -1,0 +1,285 @@
+/* Clean Design System: integrazione Tailwind CSS v4 (CSS-first).
+
+   Ordine di import nel tuo CSS principale:
+     @import "<percorso>/tokens.css";
+     @import "tailwindcss";
+     @import "<percorso>/platforms/tailwind/theme.css";
+
+   tokens.css va importato senza layer: è lui a definire i valori e a cambiarli con i temi.
+   Qui ogni chiave del tema punta a una variabile di tokens.css con var().
+   Con "inline" le utility scrivono direttamente var(--token), quindi i temi funzionano
+   anche su una singola sezione con data-theme.
+   Lo spacing di Tailwind resta quello di default (4 px): p-4 = 16 px = --space-16. */
+
+
+/* ---------- Modalità rigida (facoltativa) ----------
+   Togli il commento per eliminare la palette di Tailwind (slate, blue-500 ...).
+   Restano solo i colori del design system più white e black.
+   Deve stare prima del blocco dei colori qui sotto: "initial" cancella le chiavi già definite.
+
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+}
+*/
+
+
+/* ---------- Colori, ombre, tipografia, misure dei controlli ---------- */
+
+@theme inline {
+  /* Font: font-sans è il font di testo (usato da preflight su html). */
+  --font-sans: var(--font-body);
+
+  /* Superfici */
+  --color-page: var(--surface-special-l1-d0);        /* fondo pagina */
+  --color-surface: var(--surface-special-l0-d1);     /* card, liste, tabelle */
+  --color-elevated: var(--surface-special-l0-d2);    /* modali, toast, menu */
+  --color-fill: var(--surface-special-l2-d3);        /* bottone secondario, campo, track */
+  --color-fill-hover: var(--surface-special-l3-d4);  /* hover dei riempimenti, toggle spento */
+  --color-glass: var(--surface-glass);               /* barre in vetro (meglio la utility glass) */
+  --color-s0: var(--surface-s0);
+  --color-s1: var(--surface-s1);
+  --color-s2: var(--surface-s2);
+  --color-s3: var(--surface-s3);
+  --color-s4: var(--surface-s4);
+  --color-s5: var(--surface-s5);
+
+  /* Testo (ink) */
+  --color-ink-high: var(--text-high-em);
+  --color-ink-med: var(--text-med-em);
+  --color-ink-low: var(--text-low-em);
+  --color-on-accent: var(--text-on-accent);
+  --color-inverse: var(--text-inverse);
+
+  /* Accento */
+  --color-accent: var(--accent-high-em);
+  --color-accent-hover: var(--accent-high-em-hover);
+  --color-accent-text: var(--accent-med-em);
+  --color-accent-soft: var(--accent-low-em);
+
+  /* Bordi (line) e focus */
+  --color-line: var(--border-low-em);
+  --color-line-strong: var(--border-med-em);
+  --color-line-high: var(--border-high-em);
+  --color-focus: var(--border-focus);
+
+  /* Stati: pieno, testo, fondo tenue */
+  --color-success: var(--success-high-em);
+  --color-success-text: var(--success-med-em);
+  --color-success-soft: var(--success-low-em);
+  --color-warning: var(--warning-high-em);
+  --color-warning-text: var(--warning-med-em);
+  --color-warning-soft: var(--warning-low-em);
+  --color-danger: var(--danger-high-em);
+  --color-danger-text: var(--danger-med-em);
+  --color-danger-soft: var(--danger-low-em);
+  --color-info: var(--info-high-em);
+  --color-info-text: var(--info-med-em);
+  --color-info-soft: var(--info-low-em);
+  --color-indigo: var(--indigo-high-em);
+  --color-indigo-text: var(--indigo-med-em);
+  --color-indigo-soft: var(--indigo-low-em);
+
+  /* Grafici */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-grid: var(--chart-grid);
+
+  /* Ombre (in scuro elevation-1 diventa un bordo sottile: gestito da tokens.css) */
+  --shadow-elevation-1: var(--elevation-1);
+  --shadow-elevation-2: var(--elevation-2);
+  --shadow-elevation-3: var(--elevation-3);
+  --shadow-elevation-4: var(--elevation-4);
+  --shadow-elevation-5: var(--elevation-5);
+  --shadow-elevation-6: var(--elevation-6);
+
+  /* Altezze dei controlli: h-control-sm, h-control-md, h-control-lg (anche w-, size-, min-h-) */
+  --spacing-control-sm: var(--control-sm);
+  --spacing-control-md: var(--control-md);
+  --spacing-control-lg: var(--control-lg);
+
+  /* Movimento: ease-panel per pannelli e sheet; transition usa 150 ms ease-out di default */
+  --ease-panel: var(--ease);
+  --default-transition-duration: var(--dur-fast);
+  --default-transition-timing-function: var(--ease-out);
+
+  /* Stili di testo (uguali agli stili Figma e alle classi .t-*).
+     Hero e title-* vanno abbinati a font-display. */
+  --text-hero: 56px;
+  --text-hero--line-height: 60px;
+  --text-hero--letter-spacing: -0.03em;
+  --text-hero--font-weight: 600;
+
+  --text-title-lg: 34px;
+  --text-title-lg--line-height: 41px;
+  --text-title-lg--letter-spacing: -0.02em;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-1: 28px;
+  --text-title-1--line-height: 34px;
+  --text-title-1--letter-spacing: -0.015em;
+  --text-title-1--font-weight: 600;
+
+  --text-title-2: 22px;
+  --text-title-2--line-height: 28px;
+  --text-title-2--letter-spacing: -0.01em;
+  --text-title-2--font-weight: 600;
+
+  --text-title-3: 20px;
+  --text-title-3--line-height: 25px;
+  --text-title-3--letter-spacing: -0.01em;
+  --text-title-3--font-weight: 600;
+
+  --text-headline: 17px;
+  --text-headline--line-height: 22px;
+  --text-headline--letter-spacing: -0.005em;
+  --text-headline--font-weight: 600;
+
+  --text-body: 17px;
+  --text-body--line-height: 24px;
+  --text-body--letter-spacing: -0.005em;
+  --text-body--font-weight: 400;
+
+  --text-callout: 16px;
+  --text-callout--line-height: 21px;
+  --text-callout--letter-spacing: -0.003em;
+  --text-callout--font-weight: 400;
+
+  --text-subhead: 15px;
+  --text-subhead--line-height: 20px;
+  --text-subhead--letter-spacing: -0.002em;
+  --text-subhead--font-weight: 400;
+
+  --text-subhead-e: 15px;
+  --text-subhead-e--line-height: 20px;
+  --text-subhead-e--letter-spacing: -0.002em;
+  --text-subhead-e--font-weight: 500;
+
+  --text-footnote: 13px;
+  --text-footnote--line-height: 18px;
+  --text-footnote--letter-spacing: 0em;
+  --text-footnote--font-weight: 400;
+
+  --text-footnote-e: 13px;
+  --text-footnote-e--line-height: 18px;
+  --text-footnote-e--letter-spacing: 0em;
+  --text-footnote-e--font-weight: 500;
+
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--letter-spacing: 0em;
+  --text-caption--font-weight: 500;
+}
+
+
+/* ---------- Chiavi con lo stesso nome dei token ----------
+   Raggi, font, pesi e ease-out hanno in tokens.css lo stesso nome della chiave Tailwind.
+   "reference" registra le classi senza scrivere --radius-xl: var(--radius-xl) su :root,
+   che sarebbe un riferimento circolare. Il valore arriva da tokens.css.
+   Attenzione: i raggi sostituiscono quelli di Tailwind (rounded-xl = 16 px, non 12). */
+
+@theme inline reference {
+  --radius-none: var(--radius-none);   /* 0 */
+  --radius-xs: var(--radius-xs);       /* 4: checkbox, tag, tooltip */
+  --radius-sm: var(--radius-sm);       /* 6: badge, chip */
+  --radius-md: var(--radius-md);       /* 8: input, voci di menu, bottoni rettangolari */
+  --radius-lg: var(--radius-lg);       /* 12: alert, card interne, menu, radio card */
+  --radius-xl: var(--radius-xl);       /* 16: card, tabelle, modali, popover */
+  --radius-2xl: var(--radius-2xl);     /* 24: hero, sezioni */
+  --radius-20: var(--radius-20);       /* 20: solo come risultato di un calcolo */
+  --radius-32: var(--radius-32);       /* 32: solo come risultato di un calcolo */
+  --radius-full: var(--radius-full);   /* pillole, avatar, switch */
+
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+
+  --font-weight-regular: var(--font-weight-regular);
+  --font-weight-medium: var(--font-weight-medium);
+  --font-weight-semibold: var(--font-weight-semibold);
+  --font-weight-bold: var(--font-weight-bold);
+
+  --ease-out: var(--ease-out);
+}
+
+
+/* ---------- Varianti di tema ----------
+   Servono solo per le eccezioni: i colori cambiano da soli con data-theme.
+   Valgono quando l'elemento o un suo antenato ha data-theme impostato. */
+
+@custom-variant theme-light (&:where([data-theme=light], [data-theme=light] *));
+@custom-variant theme-dark (&:where([data-theme=dark], [data-theme=dark] *));
+@custom-variant theme-graphite (&:where([data-theme=graphite], [data-theme=graphite] *));
+@custom-variant theme-midnight (&:where([data-theme=midnight], [data-theme=midnight] *));
+
+
+/* ---------- Utility ---------- */
+
+/* Vetro: solo barra superiore, tab bar, popover. Mai su card o dietro testo di contenuto. */
+@utility glass {
+  background-color: var(--surface-glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--surface-special-l0-d1);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Corner smoothing come in Figma (60%), solo dove il browser lo supporta. */
+@utility squircle {
+  @supports (corner-shape: squircle) {
+    corner-shape: squircle;
+  }
+}
+
+/* Raggi concentrici, un livello.
+   Il genitore calcola il raggio dei figli che toccano i suoi angoli:
+   R figlio = max(0, R genitore - padding - bordo).
+   Default: raggio xl (16), padding 8, bordo 0. Cambiali con nest-r-*, nest-p-*, nest-b-*. */
+@utility nest {
+  --nest-r: var(--radius-xl);
+  --nest-p: var(--space-8);
+  --nest-b: 0px;
+  --nest-child-r: max(0px, calc(var(--nest-r) - var(--nest-p) - var(--nest-b)));
+  border-radius: var(--nest-r);
+  padding: var(--nest-p);
+}
+
+/* nest-r-lg, nest-r-2xl, nest-r-32 ... (chiavi dei raggi) */
+@utility nest-r-* {
+  --nest-r: --value(--radius-*);
+}
+
+/* nest-p-1 = 4 px, nest-p-3 = 12 px ... (stessa scala di p-*) */
+@utility nest-p-* {
+  --nest-p: --spacing(--value(integer, number));
+}
+
+/* nest-b-1 = bordo da 1 px da sottrarre (aggiungi anche la classe border) */
+@utility nest-b-* {
+  --nest-b: calc(--value(integer) * 1px);
+}
+
+@utility nest-child {
+  border-radius: var(--nest-child-r);
+}
+
+/* Durate del design system: 150, 250, 350 ms. */
+@utility duration-fast {
+  --tw-duration: var(--dur-fast);
+  transition-duration: var(--dur-fast);
+}
+@utility duration-base {
+  --tw-duration: var(--dur-base);
+  transition-duration: var(--dur-base);
+}
+@utility duration-slow {
+  --tw-duration: var(--dur-slow);
+  transition-duration: var(--dur-slow);
+}

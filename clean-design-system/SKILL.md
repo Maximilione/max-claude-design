@@ -23,7 +23,8 @@ Leggi questo file per intero prima di scrivere CSS, scegliere colori o font, imp
 - `reference/raggi.md`: regole complete dei raggi concentrici.
 - `tokens.css`: tutte le variabili, quattro temi, stili di testo `.t-*`. Copialo intero in ogni output HTML.
 - `components.css`: componenti `ui-*`, uno per ogni componente Figma.
-- `reference/tokens.json`: gli stessi valori per Python, Office, React Native, Swift.
+- `reference/tokens.json`: gli stessi valori per Python, Office e qualsiasi altro linguaggio.
+- `platforms/`: integrazioni pronte. `tailwind/` (tema v4 e preset v3), `react/` (48 componenti TypeScript), `swift/` (Swift Package SwiftUI), `kotlin/` (modulo Jetpack Compose). Ognuna ha un README.
 - `reference/example.html`: la schermata "Panoramica" in HTML con quasi tutti i componenti (KPI, liste, tabella con filtri, grafico, date picker, impostazioni, radio card, tab bar sotto i 760 px). Parti da qui per ogni interfaccia.
 - `NOTICE.md`: fonti e licenze.
 
@@ -192,7 +193,7 @@ Italiano, frasi brevi. Bottoni con verbo ("Crea progetto", "Esporta dati"). Un'a
 5. Se serve un componente nuovo: crealo nella pagina della sua famiglia (una pagina per famiglia, sotto il separatore del gruppo) con variabili e proprietà, poi aggiungi la classe CSS in `components.css` e una riga nella tabella qui sopra.
 5b. Raggi: lega i raggi alle variabili radius/*, calcola gli annidamenti con `reference/raggi.md`, imposta Corner smoothing 60%.
 5c. Istanze annidate esposte (toggle nei Toggle Field, celle nelle Table Row): cambia le loro proprietà dall'istanza esterna.
-6. Se cambi un valore in Figma, aggiorna `tokens.css` e `tokens.json` con lo stesso nome (la code syntax WEB di ogni variabile è il nome CSS).
+6. Se cambi un valore in Figma, aggiorna `tokens.css` e `tokens.json` con lo stesso nome (la code syntax WEB di ogni variabile è il nome CSS), poi rigenera i token nativi con `python3 platforms/swift/scripts/generate.py` e `python3 platforms/kotlin/scripts/generate.py`.
 7. Dal Figma al codice: con `get_design_context` i colori arrivano già come `var(--...)` di questi token. Usa le classi `ui-*` invece di ricreare gli stili.
 
 Per usarlo in altri file Figma, pubblica il file come libreria del team (Assets, Publish) e attivala nel file di lavoro.
@@ -200,7 +201,12 @@ Per usarlo in altri file Figma, pubblica il file come libreria del team (Assets,
 ## Per tipo di output
 
 - HTML e artifact: un solo file, `tokens.css` e `components.css` in un `<style>`, parti da `reference/example.html`.
-- React, Next.js, Tailwind: importa `tokens.css` globale, mappa i token nel tema Tailwind (`colors: { accent: 'var(--accent-high-em)' }`), non usare la palette di default.
+- Tailwind: importa `tokens.css` senza layer, poi Tailwind, poi `platforms/tailwind/theme.css` (v4) oppure usa `platforms/tailwind/preset.js` (v3). Classi: `bg-page`, `bg-surface`, `bg-elevated`, `bg-fill`, `text-ink-high/med/low`, `bg-accent`, `text-accent-text`, `bg-accent-soft`, `border-line`, `border-line-strong`, stati `bg-success-soft text-success-text`, `rounded-xl` (16), `shadow-elevation-1..6`, `text-headline`, utility `glass`, `squircle`, `nest`. Mai la palette di default (slate, blue-500).
+- React e Next.js: usa i componenti di `platforms/react` (`Button`, `Table`, `DatePicker`, `KpiCard`, `ThemeProvider`...) e importa una volta `src/styles.css`. Non ricreare gli stili dei componenti. Serve un bundler; con TypeScript 7 aggiungi `declare module "*.css"`.
+- iOS e macOS (SwiftUI): Swift Package `platforms/swift`. Colori `CDSColor.textHighEm`, spazi `CDSSpacing.space16`, raggi `CDSRadius.xl`, font `CDSFont.headline`. Nei componenti leggi `@Environment(\.cdsPalette)` e applica il tema con `.cdsTheme(.midnight)`. Forme sempre `.continuous`.
+- Android (Jetpack Compose): modulo `platforms/kotlin/cds`. Avvolgi l'app in `CdsTheme(mode = CdsThemeMode.System)`, poi `CdsTheme.colors.textHighEm`, `CdsTheme.spacing.space16`, `CdsTheme.radius.xl`, `CdsTheme.typography.headline`. Usa i componenti `Cds*`.
+- Nomi tra piattaforme: il nome Figma in lowerCamelCase, spezzato su `/`, `_` e `-`. `text/high_em` diventa `--text-high-em` (CSS), `CDSColor.textHighEm` (Swift), `CdsTheme.colors.textHighEm` (Kotlin). In Figma ogni variabile ha la code syntax Web, iOS e Android.
+- Swift e Kotlin sono stati scritti e controllati senza compilatore: alla prima integrazione esegui una build e correggi gli eventuali errori di tipo.
 - Slide: tema light o midnight, un'idea per slide, titolo in alto a sinistra con margine 96, numero chiave grande con didascalia secondaria.
 - Documenti e PDF: tema graphite, testo `--text-high-em` su bianco, tabelle con righe separate da `--border-low-em`, intestazioni 500 `--text-med-em`.
 - Fogli: intestazioni 500 su `--surface-special-l1-d0`, numeri a destra in mono, stati con low_em (fondo) e med_em (testo).

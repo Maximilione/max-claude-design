@@ -1,0 +1,383 @@
+/* Clean Design System: token
+   Fonte unica: file Figma "Clean Design System" (variabili Color, Dimension, Typography).
+   I nomi qui sono gli stessi della code syntax WEB delle variabili Figma.
+   Temi: light (default), dark, graphite (chiaro monocromatico), midnight (scuro monocromatico).
+   Il tema scuro segue il sistema; forza un tema con data-theme sul tag html o su una sezione.
+   Nelle pagine a file unico incolla tutto il file dentro un solo <style>. */
+
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap");
+
+:root {
+  color-scheme: light;
+  --font-display: "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  --font-body: "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --radius-none: 0px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-20: 20px;
+  --radius-32: 32px;
+  --radius-full: 9999px;
+  --control-sm: 28px;
+  --control-md: 36px;
+  --control-lg: 44px;
+  --elevation-1: 0 1px 2px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.06);
+  --elevation-2: 0 1px 3px rgba(0,0,0,.05), 0 8px 20px -4px rgba(0,0,0,.08);
+  --elevation-3: 0 1px 2px rgba(0,0,0,.06), 0 12px 32px -8px rgba(0,0,0,.18);
+  --elevation-4: 0 2px 6px rgba(0,0,0,.08), 0 24px 60px -12px rgba(0,0,0,.24);
+  --elevation-5: 0 4px 10px rgba(0,0,0,.08), 0 32px 80px -16px rgba(0,0,0,.28);
+  --elevation-6: 0 6px 14px rgba(0,0,0,.10), 0 48px 120px -24px rgba(0,0,0,.32);
+  --glass-blur: blur(24px) saturate(180%);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 350ms;
+  --surface-special-l1-d0: #F5F5F7;
+  --surface-special-l0-d1: #FFFFFF;
+  --surface-special-l0-d2: #FFFFFF;
+  --surface-special-l2-d3: #E8E8ED;
+  --surface-special-l3-d4: #DCDCE1;
+  --accent-high-em: #0071E3;
+  --accent-high-em-hover: #0077ED;
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --success-high-em: #34C759;
+  --text-high-em: #1D1D1F;
+  --text-med-em: #636366;
+  --text-low-em: #A1A1A6;
+  --accent-med-em: #0066CC;
+  --text-on-accent: #FFFFFF;
+  --border-low-em: #D2D2D7;
+  --border-med-em: #A1A1A6;
+  --border-focus: #0071E3;
+  --success-low-em: #E3F5E7;
+  --success-med-em: #1E7B34;
+  --warning-low-em: #FFF0DB;
+  --warning-med-em: #A34A00;
+  --danger-low-em: #FFE8E6;
+  --danger-med-em: #C4000F;
+  --info-low-em: #E3EFFC;
+  --info-med-em: #0066CC;
+  --indigo-low-em: #ECECFB;
+  --indigo-med-em: #4F4CC9;
+  --chart-1: #0071E3;
+  --chart-2: #5E5CE6;
+  --chart-3: #30B0C7;
+  --chart-4: #34C759;
+  --chart-5: #FF9500;
+  --chart-6: #FF2D55;
+  --chart-grid: #E8E8ED;
+  --surface-s0: #FFFFFF;
+  --surface-s1: #F5F5F7;
+  --surface-s2: #E8E8ED;
+  --surface-s3: #DCDCE1;
+  --surface-s4: #D2D2D7;
+  --surface-s5: #AEAEB2;
+  --border-high-em: #1D1D1F;
+  --accent-low-em: #E3EFFC;
+  --warning-high-em: #FF9500;
+  --danger-high-em: #FF3B30;
+  --info-high-em: #0071E3;
+  --indigo-high-em: #5E5CE6;
+  --text-inverse: #FFFFFF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --surface-special-l1-d0: #000000;
+    --surface-special-l0-d1: #1C1C1E;
+    --surface-special-l0-d2: #2C2C2E;
+    --surface-special-l2-d3: #3A3A3C;
+    --surface-special-l3-d4: #48484A;
+    --accent-high-em: #0071E3;
+    --accent-high-em-hover: #147CE5;
+    --surface-glass: rgba(29, 29, 31, 0.72);
+    --success-high-em: #30D158;
+    --text-high-em: #F5F5F7;
+    --text-med-em: #AEAEB2;
+    --text-low-em: #636366;
+    --accent-med-em: #3D9FFF;
+    --text-on-accent: #FFFFFF;
+    --border-low-em: #38383A;
+    --border-med-em: #636366;
+    --border-focus: #3D9FFF;
+    --success-low-em: #1F3A26;
+    --success-med-em: #34D260;
+    --warning-low-em: #42321A;
+    --warning-med-em: #FFA424;
+    --danger-low-em: #432424;
+    --danger-med-em: #FF6E66;
+    --info-low-em: #172C43;
+    --info-med-em: #3D9FFF;
+    --indigo-low-em: #2A2945;
+    --indigo-med-em: #9592FF;
+    --chart-1: #3D9FFF;
+    --chart-2: #9592FF;
+    --chart-3: #5AC8DA;
+    --chart-4: #30D158;
+    --chart-5: #FF9F0A;
+    --chart-6: #FF375F;
+    --chart-grid: #2C2C2E;
+    --surface-s0: #000000;
+    --surface-s1: #1C1C1E;
+    --surface-s2: #2C2C2E;
+    --surface-s3: #3A3A3C;
+    --surface-s4: #48484A;
+    --surface-s5: #636366;
+    --border-high-em: #F5F5F7;
+    --accent-low-em: #172C43;
+    --warning-high-em: #FF9F0A;
+    --danger-high-em: #FF6E66;
+    --info-high-em: #3D9FFF;
+    --indigo-high-em: #9592FF;
+    --text-inverse: #1D1D1F;
+  color-scheme: dark;
+  }
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --surface-special-l1-d0: #F5F5F7;
+  --surface-special-l0-d1: #FFFFFF;
+  --surface-special-l0-d2: #FFFFFF;
+  --surface-special-l2-d3: #E8E8ED;
+  --surface-special-l3-d4: #DCDCE1;
+  --accent-high-em: #0071E3;
+  --accent-high-em-hover: #0077ED;
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --success-high-em: #34C759;
+  --text-high-em: #1D1D1F;
+  --text-med-em: #636366;
+  --text-low-em: #A1A1A6;
+  --accent-med-em: #0066CC;
+  --text-on-accent: #FFFFFF;
+  --border-low-em: #D2D2D7;
+  --border-med-em: #A1A1A6;
+  --border-focus: #0071E3;
+  --success-low-em: #E3F5E7;
+  --success-med-em: #1E7B34;
+  --warning-low-em: #FFF0DB;
+  --warning-med-em: #A34A00;
+  --danger-low-em: #FFE8E6;
+  --danger-med-em: #C4000F;
+  --info-low-em: #E3EFFC;
+  --info-med-em: #0066CC;
+  --indigo-low-em: #ECECFB;
+  --indigo-med-em: #4F4CC9;
+  --chart-1: #0071E3;
+  --chart-2: #5E5CE6;
+  --chart-3: #30B0C7;
+  --chart-4: #34C759;
+  --chart-5: #FF9500;
+  --chart-6: #FF2D55;
+  --chart-grid: #E8E8ED;
+  --surface-s0: #FFFFFF;
+  --surface-s1: #F5F5F7;
+  --surface-s2: #E8E8ED;
+  --surface-s3: #DCDCE1;
+  --surface-s4: #D2D2D7;
+  --surface-s5: #AEAEB2;
+  --border-high-em: #1D1D1F;
+  --accent-low-em: #E3EFFC;
+  --warning-high-em: #FF9500;
+  --danger-high-em: #FF3B30;
+  --info-high-em: #0071E3;
+  --indigo-high-em: #5E5CE6;
+  --text-inverse: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-special-l1-d0: #000000;
+  --surface-special-l0-d1: #1C1C1E;
+  --surface-special-l0-d2: #2C2C2E;
+  --surface-special-l2-d3: #3A3A3C;
+  --surface-special-l3-d4: #48484A;
+  --accent-high-em: #0071E3;
+  --accent-high-em-hover: #147CE5;
+  --surface-glass: rgba(29, 29, 31, 0.72);
+  --success-high-em: #30D158;
+  --text-high-em: #F5F5F7;
+  --text-med-em: #AEAEB2;
+  --text-low-em: #636366;
+  --accent-med-em: #3D9FFF;
+  --text-on-accent: #FFFFFF;
+  --border-low-em: #38383A;
+  --border-med-em: #636366;
+  --border-focus: #3D9FFF;
+  --success-low-em: #1F3A26;
+  --success-med-em: #34D260;
+  --warning-low-em: #42321A;
+  --warning-med-em: #FFA424;
+  --danger-low-em: #432424;
+  --danger-med-em: #FF6E66;
+  --info-low-em: #172C43;
+  --info-med-em: #3D9FFF;
+  --indigo-low-em: #2A2945;
+  --indigo-med-em: #9592FF;
+  --chart-1: #3D9FFF;
+  --chart-2: #9592FF;
+  --chart-3: #5AC8DA;
+  --chart-4: #30D158;
+  --chart-5: #FF9F0A;
+  --chart-6: #FF375F;
+  --chart-grid: #2C2C2E;
+  --surface-s0: #000000;
+  --surface-s1: #1C1C1E;
+  --surface-s2: #2C2C2E;
+  --surface-s3: #3A3A3C;
+  --surface-s4: #48484A;
+  --surface-s5: #636366;
+  --border-high-em: #F5F5F7;
+  --accent-low-em: #172C43;
+  --warning-high-em: #FF9F0A;
+  --danger-high-em: #FF6E66;
+  --info-high-em: #3D9FFF;
+  --indigo-high-em: #9592FF;
+  --text-inverse: #1D1D1F;
+}
+
+[data-theme="graphite"] {
+  color-scheme: light;
+  --surface-special-l1-d0: #F5F5F7;
+  --surface-special-l0-d1: #FFFFFF;
+  --surface-special-l0-d2: #FFFFFF;
+  --surface-special-l2-d3: #E8E8ED;
+  --surface-special-l3-d4: #DCDCE1;
+  --accent-high-em: #1D1D1F;
+  --accent-high-em-hover: #48484A;
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --success-high-em: #34C759;
+  --text-high-em: #1D1D1F;
+  --text-med-em: #636366;
+  --text-low-em: #A1A1A6;
+  --accent-med-em: #1D1D1F;
+  --text-on-accent: #FFFFFF;
+  --border-low-em: #D2D2D7;
+  --border-med-em: #A1A1A6;
+  --border-focus: #636366;
+  --success-low-em: #E3F5E7;
+  --success-med-em: #1E7B34;
+  --warning-low-em: #FFF0DB;
+  --warning-med-em: #A34A00;
+  --danger-low-em: #FFE8E6;
+  --danger-med-em: #C4000F;
+  --info-low-em: #E3EFFC;
+  --info-med-em: #0066CC;
+  --indigo-low-em: #ECECFB;
+  --indigo-med-em: #4F4CC9;
+  --chart-1: #1D1D1F;
+  --chart-2: #5E5CE6;
+  --chart-3: #30B0C7;
+  --chart-4: #34C759;
+  --chart-5: #FF9500;
+  --chart-6: #FF2D55;
+  --chart-grid: #E8E8ED;
+  --surface-s0: #FFFFFF;
+  --surface-s1: #F5F5F7;
+  --surface-s2: #E8E8ED;
+  --surface-s3: #DCDCE1;
+  --surface-s4: #D2D2D7;
+  --surface-s5: #AEAEB2;
+  --border-high-em: #1D1D1F;
+  --accent-low-em: #E8E8ED;
+  --warning-high-em: #FF9500;
+  --danger-high-em: #FF3B30;
+  --info-high-em: #0071E3;
+  --indigo-high-em: #5E5CE6;
+  --text-inverse: #FFFFFF;
+}
+
+[data-theme="midnight"] {
+  color-scheme: dark;
+  --surface-special-l1-d0: #000000;
+  --surface-special-l0-d1: #1C1C1E;
+  --surface-special-l0-d2: #2C2C2E;
+  --surface-special-l2-d3: #3A3A3C;
+  --surface-special-l3-d4: #48484A;
+  --accent-high-em: #F5F5F7;
+  --accent-high-em-hover: #AEAEB2;
+  --surface-glass: rgba(29, 29, 31, 0.72);
+  --success-high-em: #30D158;
+  --text-high-em: #F5F5F7;
+  --text-med-em: #AEAEB2;
+  --text-low-em: #636366;
+  --accent-med-em: #F5F5F7;
+  --text-on-accent: #1D1D1F;
+  --border-low-em: #38383A;
+  --border-med-em: #636366;
+  --border-focus: #AEAEB2;
+  --success-low-em: #1F3A26;
+  --success-med-em: #34D260;
+  --warning-low-em: #42321A;
+  --warning-med-em: #FFA424;
+  --danger-low-em: #432424;
+  --danger-med-em: #FF6E66;
+  --info-low-em: #172C43;
+  --info-med-em: #3D9FFF;
+  --indigo-low-em: #2A2945;
+  --indigo-med-em: #9592FF;
+  --chart-1: #F5F5F7;
+  --chart-2: #9592FF;
+  --chart-3: #5AC8DA;
+  --chart-4: #30D158;
+  --chart-5: #FF9F0A;
+  --chart-6: #FF375F;
+  --chart-grid: #2C2C2E;
+  --surface-s0: #000000;
+  --surface-s1: #1C1C1E;
+  --surface-s2: #2C2C2E;
+  --surface-s3: #3A3A3C;
+  --surface-s4: #48484A;
+  --surface-s5: #636366;
+  --border-high-em: #F5F5F7;
+  --accent-low-em: #2C2C2E;
+  --warning-high-em: #FF9F0A;
+  --danger-high-em: #FF6E66;
+  --info-high-em: #3D9FFF;
+  --indigo-high-em: #9592FF;
+  --text-inverse: #1D1D1F;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { --elevation-1: 0 0 0 1px rgba(255,255,255,.04); --elevation-3: 0 12px 32px -8px rgba(0,0,0,.7); --elevation-4: 0 24px 60px -12px rgba(0,0,0,.8); }
+}
+[data-theme="dark"], [data-theme="midnight"] { --elevation-1: 0 0 0 1px rgba(255,255,255,.04); --elevation-3: 0 12px 32px -8px rgba(0,0,0,.7); --elevation-4: 0 24px 60px -12px rgba(0,0,0,.8); }
+
+/* Stili di testo (uguali agli stili Figma) */
+.t-hero      { font: 600 56px/60px var(--font-display); letter-spacing: -0.03em; }
+.t-title-lg  { font: 700 34px/41px var(--font-display); letter-spacing: -0.02em; }
+.t-title-1   { font: 600 28px/34px var(--font-display); letter-spacing: -0.015em; }
+.t-title-2   { font: 600 22px/28px var(--font-display); letter-spacing: -0.01em; }
+.t-title-3   { font: 600 20px/25px var(--font-display); letter-spacing: -0.01em; }
+.t-headline  { font: 600 17px/22px var(--font-body); letter-spacing: -0.005em; }
+.t-body      { font: 400 17px/24px var(--font-body); letter-spacing: -0.005em; }
+.t-callout   { font: 400 16px/21px var(--font-body); letter-spacing: -0.003em; }
+.t-subhead   { font: 400 15px/20px var(--font-body); letter-spacing: -0.002em; }
+.t-subhead-e { font: 500 15px/20px var(--font-body); letter-spacing: -0.002em; }
+.t-footnote  { font: 400 13px/18px var(--font-body); }
+.t-footnote-e{ font: 500 13px/18px var(--font-body); }
+.t-caption   { font: 500 12px/16px var(--font-body); }
+.t-numeric   { font: 500 15px/20px var(--font-mono); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

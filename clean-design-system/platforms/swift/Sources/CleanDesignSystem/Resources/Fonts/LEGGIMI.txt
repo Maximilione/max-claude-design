@@ -1,0 +1,12 @@
+Cartella dei font del Clean Design System.
+
+Copia qui i file di Geist e Geist Mono (licenza SIL Open Font License 1.1):
+  Geist-Regular.ttf
+  Geist-Medium.ttf
+  Geist-SemiBold.ttf
+  Geist-Bold.ttf
+  GeistMono-Medium.ttf
+
+Download: https://vercel.com/font oppure https://fonts.google.com/specimen/Geist
+Poi chiama CDSFont.registerFonts() una volta all'avvio dell'app.
+Se i file mancano, il pacchetto usa il font di sistema.

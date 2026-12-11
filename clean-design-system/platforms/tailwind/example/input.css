@@ -1,0 +1,4 @@
+/* Test della integrazione Tailwind v4: token, poi Tailwind, poi il tema del design system. */
+@import "../../../tokens.css";
+@import "tailwindcss";
+@import "../theme.css";

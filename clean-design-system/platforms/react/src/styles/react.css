@@ -1,0 +1,18 @@
+/* Aggiunte minime per i componenti React. Solo token, nessun colore scritto a mano. */
+.ui-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Tooltip: posizionamento sopra o sotto il trigger */
+.ui-tooltip-wrap { position: relative; display: inline-flex; }
+.ui-tooltip-wrap > .ui-tooltip { position: absolute; left: 50%; bottom: calc(100% + var(--space-8)); transform: translateX(-50%); z-index: 30; white-space: nowrap; pointer-events: none; }
+.ui-tooltip-wrap > .ui-tooltip[data-placement="bottom"] { bottom: auto; top: calc(100% + var(--space-8)); }
+.ui-tooltip[hidden] { display: none; }
+
+/* Modal sopra barre e tab bar */
+.ui-scrim { z-index: 100; }
+
+/* Intestazione ordinabile della tabella */
+.ui-table th .sort { all: unset; display: inline-flex; align-items: center; gap: var(--space-4); cursor: pointer; }
+.ui-table th .sort:focus-visible { outline: 3px solid var(--border-focus); outline-offset: 2px; border-radius: var(--radius-xs); }
+
+/* Puntini della paginazione */
+.ui-page-gap { display: inline-grid; place-items: center; cursor: default; }

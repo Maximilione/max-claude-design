@@ -1,0 +1,4 @@
+/* Clean Design System per React: importa questo file una sola volta, alla radice dell'app. */
+@import "./styles/tokens.css";
+@import "./styles/components.css";
+@import "./styles/react.css";

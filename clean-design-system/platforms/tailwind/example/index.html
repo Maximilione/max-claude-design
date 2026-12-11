@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean Design System con Tailwind</title>
+  <!-- Genera out.css con: npx @tailwindcss/cli -i input.css -o out.css -->
+  <link rel="stylesheet" href="out.css">
+</head>
+<body class="bg-page text-ink-high font-sans text-subhead antialiased">
+
+  <!-- Barra superiore in vetro -->
+  <header class="glass sticky top-0 z-10 flex h-14 items-center gap-4 border-b border-line px-6">
+    <span class="text-headline">Progetti</span>
+    <span class="flex-1"></span>
+    <button class="inline-flex h-control-sm items-center rounded-full bg-fill px-3 text-footnote-e text-accent-text transition-colors hover:bg-fill-hover">Esporta dati</button>
+    <button class="inline-flex h-control-sm items-center rounded-full bg-accent px-3 text-footnote-e text-on-accent transition-[background-color,transform] hover:bg-accent-hover active:scale-[.97]">Crea progetto</button>
+  </header>
+
+  <main class="mx-auto grid max-w-5xl gap-6 p-4 md:p-8">
+    <h1 class="font-display text-title-lg">Panoramica</h1>
+
+    <!-- Lo stesso blocco nei quattro temi -->
+    <div class="grid gap-4 md:grid-cols-2">
+      <section data-theme="light" class="rounded-2xl bg-page p-4 squircle">
+        <p class="mb-3 text-caption text-ink-med">Light</p>
+        <article class="grid content-start gap-2 rounded-xl border border-line bg-surface p-5 squircle">
+          <p class="text-footnote-e text-ink-med">Questa settimana</p>
+          <h2 class="font-display text-title-3">Ricavi</h2>
+          <p class="font-mono text-title-1 tabular-nums">12.480 €</p>
+          <span class="inline-flex w-fit items-center gap-1.5 rounded-xs bg-success-soft px-2 py-1 text-caption text-success-text"><span class="size-1.5 rounded-full bg-current"></span>In crescita</span>
+        </article>
+      </section>
+
+      <section data-theme="dark" class="rounded-2xl bg-page p-4 text-ink-high squircle">
+        <p class="mb-3 text-caption text-ink-med">Dark</p>
+        <article class="grid content-start gap-2 rounded-xl border border-transparent bg-surface p-5 shadow-elevation-1 squircle">
+          <p class="text-footnote-e text-ink-med">Questa settimana</p>
+          <h2 class="font-display text-title-3">Ordini</h2>
+          <p class="font-mono text-title-1 tabular-nums">318</p>
+          <span class="inline-flex w-fit items-center gap-1.5 rounded-xs bg-warning-soft px-2 py-1 text-caption text-warning-text theme-dark:font-semibold"><span class="size-1.5 rounded-full bg-current"></span>In attesa</span>
+        </article>
+      </section>
+
+      <section data-theme="graphite" class="rounded-2xl bg-page p-4 text-ink-high squircle">
+        <p class="mb-3 text-caption text-ink-med">Graphite</p>
+        <div class="flex flex-wrap gap-2">
+          <button class="inline-flex h-control-md items-center rounded-full bg-accent px-4 text-subhead-e text-on-accent hover:bg-accent-hover">Salva</button>
+          <button class="inline-flex h-control-md items-center rounded-full bg-fill px-4 text-subhead-e text-accent-text hover:bg-fill-hover">Annulla</button>
+          <button class="inline-flex h-control-md items-center rounded-full bg-danger-soft px-4 text-subhead-e text-danger-text">Elimina</button>
+        </div>
+      </section>
+
+      <section data-theme="midnight" class="rounded-2xl bg-page p-4 text-ink-high squircle">
+        <p class="mb-3 text-caption text-ink-med">Midnight</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-xs bg-info-soft px-2 py-1 text-caption text-info-text">Info</span>
+          <span class="rounded-xs bg-indigo-soft px-2 py-1 text-caption text-indigo-text">Indigo</span>
+          <span class="rounded-xs bg-danger-soft px-2 py-1 text-caption text-danger-text">Errore</span>
+          <span class="rounded-xs bg-fill px-2 py-1 text-caption text-ink-high theme-midnight:ring-1 theme-midnight:ring-line">Neutro</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Modulo: campo di testo e toggle -->
+    <section class="grid gap-4 rounded-xl border border-line bg-surface p-5 squircle">
+      <h2 class="font-display text-title-3">Impostazioni</h2>
+      <label class="grid gap-1.5">
+        <span class="text-footnote-e text-ink-med">Nome progetto</span>
+        <input class="h-control-lg w-full rounded-md border-[1.5px] border-transparent bg-fill px-3 text-body text-ink-high placeholder:text-ink-med focus:border-focus focus:bg-surface focus:outline-none aria-[invalid=true]:border-danger-text squircle" placeholder="Es. Sito vetrina">
+        <span class="text-footnote text-ink-med">Massimo 40 caratteri.</span>
+      </label>
+      <div class="flex items-center gap-3">
+        <span class="flex-1 text-callout">Notifiche</span>
+        <button type="button" role="switch" aria-checked="true" aria-label="Notifiche"
+          class="relative h-[31px] w-[51px] shrink-0 rounded-full bg-fill-hover transition-colors duration-base aria-checked:bg-success after:absolute after:top-0.5 after:left-0.5 after:size-[27px] after:rounded-full after:bg-white after:shadow-[0_3px_8px_rgba(0,0,0,.15)] after:transition-transform after:duration-base after:ease-panel aria-checked:after:translate-x-5"></button>
+      </div>
+      <p class="rounded-lg bg-accent-soft p-3 text-footnote text-ink-high squircle">Le modifiche valgono per tutto il team.</p>
+    </section>
+
+    <!-- Raggi concentrici: card 24 con padding 12, figlio 12 -->
+    <section class="nest nest-r-2xl nest-p-3 grid gap-2 bg-surface shadow-elevation-2 squircle">
+      <div class="nest-child bg-fill p-4 squircle">
+        <p class="text-headline">Media in alto</p>
+        <p class="text-footnote text-ink-med">Raggio calcolato: 24 - 12 = 12.</p>
+      </div>
+      <p class="px-2 pb-2 text-subhead text-ink-med">Il raggio del figlio viene da --nest-child-r.</p>
+    </section>
+
+    <!-- Grafico minimo -->
+    <section class="grid gap-4 rounded-xl border border-line bg-surface p-5 squircle">
+      <h2 class="text-headline">Visite</h2>
+      <div class="flex h-32 items-end gap-2 border-b border-chart-grid">
+        <i class="block h-1/3 w-7 rounded-t-sm bg-chart-1"></i>
+        <i class="block h-2/3 w-7 rounded-t-sm bg-chart-1"></i>
+        <i class="block h-full w-7 rounded-t-sm bg-chart-5"></i>
+        <i class="block h-1/2 w-7 rounded-t-sm bg-chart-2"></i>
+      </div>
+      <p class="text-caption text-ink-low">Dati di esempio.</p>
+    </section>
+
+    <!-- Toast e tooltip -->
+    <div class="flex flex-wrap items-center gap-4">
+      <div class="inline-flex items-center gap-3 rounded-full bg-elevated py-2 pr-2 pl-4 text-subhead-e shadow-elevation-3">
+        Progetto salvato
+        <button class="inline-flex h-control-sm items-center rounded-full px-3 text-footnote-e text-accent-text hover:bg-fill">Annulla</button>
+      </div>
+      <span class="rounded-xs bg-ink-high px-2.5 py-1.5 text-footnote-e text-inverse shadow-elevation-1">Copia link</span>
+    </div>
+
+    <p class="text-hero font-display">Hero</p>
+  </main>
+</body>
+</html>
