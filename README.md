@@ -1,6 +1,6 @@
 # max-claude-design
 
-Design system personale, neutro e monocromatico in stile Apple, impacchettato come skill. Lo leggono Claude Code e Claude, cosi ogni output esce con la stessa grafica.
+Design system personale in stile Apple, con quattro temi (Light, Dark, Graphite, Midnight), token a tre livelli di enfasi, raggi concentrici e circa 40 componenti, impacchettato come skill. Lo leggono Claude Code e Claude, e rispecchia il file Figma "Clean Design System" (https://www.figma.com/design/MRBGmYjtBQ1SakMNC7Bjz2), cosi ogni output esce con la stessa grafica.
 
 ## Contenuto
 
@@ -8,7 +8,10 @@ Design system personale, neutro e monocromatico in stile Apple, impacchettato co
 - `clean-design-system/tokens.css`: variabili CSS, tema chiaro e scuro.
 - `clean-design-system/components.css`: componenti con prefisso `ui-`.
 - `clean-design-system/reference/tokens.json`: gli stessi valori per Python, Office, React Native.
-- `clean-design-system/reference/example.html`: pagina di riferimento.
+- `clean-design-system/reference/raggi.md`: regole dei raggi concentrici.
+- `clean-design-system/reference/example.html`: la schermata Panoramica del file Figma, in HTML.
+
+I nomi delle variabili CSS sono gli stessi della code syntax delle variabili Figma: se cambi un valore da una parte, aggiornalo anche dall'altra.
 
 ## Installazione in Claude Code
 

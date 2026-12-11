@@ -1,8 +1,9 @@
 # Fonti e licenze
 
-- Palette, raggi, spazi, scala UI e aspetto dei componenti: rilevati dal Planner (planner.22hbg.com), tema HBG chiaro e scuro, il 10 dicembre 2026.
-- Metodo, scala tipografica iOS, soglie di contrasto e dimensioni dei controlli, materiale vetro, curve di movimento: adattati da dickwu/apple-design-skill (https://github.com/dickwu/apple-design-skill), MIT License, Copyright (c) 2026 Peilin Wu. Il testo delle Human Interface Guidelines di Apple non e incluso in questa skill.
-- Inter: SIL Open Font License. Icone Lucide: ISC License.
+- Valori, temi, stili e componenti: definiti nel file Figma "Clean Design System" (https://www.figma.com/design/MRBGmYjtBQ1SakMNC7Bjz2), dicembre 2026.
+- Metodo, scala tipografica in stile iOS, soglie di contrasto, dimensioni dei controlli, curve di movimento: adattati da dickwu/apple-design-skill (https://github.com/dickwu/apple-design-skill), MIT License, Copyright (c) 2026 Peilin Wu. Il testo delle Human Interface Guidelines di Apple non è incluso.
+- Organizzazione a livelli delle superfici e dei temi: idea generale comune a molti design system. Nessun file, componente o asset di terzi è incluso.
+- Geist e Geist Mono: SIL Open Font License. Icone in stile Lucide: ISC License.
 
 MIT License (dickwu/apple-design-skill)
 
